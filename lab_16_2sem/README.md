@@ -25,6 +25,46 @@
 
 ![Задание](/lab_16_2sem/images/var1.png)
 
+**UML-диаграмма:**
+
+```mermaid
+classDiagram
+    class Encryption {
+        <<abstract>>
+        -int count$
+        +getCount() int$
+        +encrypt(text) string
+        +decrypt(text) string
+        +clone() unique_ptr
+        +~Encryption()
+    }
+    class Caesar {
+        -int shift
+        +Caesar(key)
+        +encrypt(text) string
+        +decrypt(text) string
+        +clone() unique_ptr
+    }
+    class XorCipher {
+        -unsigned char key
+        +XorCipher(key)
+        +encrypt(text) string
+        +decrypt(text) string
+        +clone() unique_ptr
+    }
+    class Encryptor {
+        -unique_ptr strategy
+        +setStrategy(strategy)
+        +encrypt(text) string
+        +decrypt(text) string
+    }
+    Encryption <|-- Caesar
+    Encryption <|-- XorCipher
+    Encryptor *-- Encryption
+```
+
+Функция `createEncryption()` является фабрикой и создаёт объект выбранного класса. `Encryptor` хранит текущую стратегию через `unique_ptr`. Метод `clone()` создаёт независимую копию объекта. Счётчик увеличивается при создании и копировании объекта и уменьшается при уничтожении.
+
 ### main.cpp
 
 ```cpp
